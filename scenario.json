@@ -1,0 +1,124 @@
+{
+  "title": "The back cover is identified",
+  "note": "Correct Detail step 3 from C5 to C4. The unknown reference and missing back cover clear, while C2 remains skipped on that route.",
+  "input": {
+    "canvases": [
+      {
+        "canvas": "C1",
+        "label": "Cover"
+      },
+      {
+        "canvas": "C2",
+        "label": "Left panel"
+      },
+      {
+        "canvas": "C3",
+        "label": "Right panel"
+      },
+      {
+        "canvas": "C4",
+        "label": "Back"
+      }
+    ],
+    "routes": [
+      {
+        "route": "Guided",
+        "title": "Foldout tour",
+        "omit": "C4"
+      },
+      {
+        "route": "Detail",
+        "title": "Panel details",
+        "omit": "C1"
+      }
+    ],
+    "steps": [
+      {
+        "route": "Guided",
+        "canvas": "C1",
+        "revisit": false
+      },
+      {
+        "route": "Guided",
+        "canvas": "C2",
+        "revisit": false
+      },
+      {
+        "route": "Guided",
+        "canvas": "C3",
+        "revisit": false
+      },
+      {
+        "route": "Guided",
+        "canvas": "C2",
+        "revisit": true
+      },
+      {
+        "route": "Detail",
+        "canvas": "C3",
+        "revisit": false
+      },
+      {
+        "route": "Detail",
+        "canvas": "C3",
+        "revisit": false
+      },
+      {
+        "route": "Detail",
+        "canvas": "C4",
+        "revisit": false
+      }
+    ]
+  },
+  "table": "audit",
+  "expected": [
+    {
+      "route": "Guided",
+      "step": 4,
+      "canvas": "C2",
+      "label": "Left panel",
+      "issue": "Declared revisit",
+      "needsReview": false
+    },
+    {
+      "route": "Guided",
+      "step": 4,
+      "canvas": "C2",
+      "label": "Left panel",
+      "issue": "Backward move",
+      "needsReview": false
+    },
+    {
+      "route": "Guided",
+      "step": "",
+      "canvas": "C4",
+      "label": "Back",
+      "issue": "Intentional omission",
+      "needsReview": false
+    },
+    {
+      "route": "Detail",
+      "step": 2,
+      "canvas": "C3",
+      "label": "Right panel",
+      "issue": "Unexpected repeat",
+      "needsReview": true
+    },
+    {
+      "route": "Detail",
+      "step": "",
+      "canvas": "C1",
+      "label": "Cover",
+      "issue": "Intentional omission",
+      "needsReview": false
+    },
+    {
+      "route": "Detail",
+      "step": "",
+      "canvas": "C2",
+      "label": "Left panel",
+      "issue": "Skipped leaf",
+      "needsReview": true
+    }
+  ]
+}

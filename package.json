@@ -1,0 +1,19 @@
+{
+  "name": "canvas-reprise",
+  "version": "0.2.0",
+  "description": "Compare an archival object’s physical leaf order with proposed IIIF reading sequences and assemble reviewable ranges for each route.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "canvas-reprise": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

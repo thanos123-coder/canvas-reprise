@@ -1,0 +1,69 @@
+{
+  "canvases": [
+    {
+      "canvas": "C1",
+      "label": "Cover"
+    },
+    {
+      "canvas": "C2",
+      "label": "Left panel"
+    },
+    {
+      "canvas": "C3",
+      "label": "Right panel"
+    },
+    {
+      "canvas": "C4",
+      "label": "Back"
+    }
+  ],
+  "routes": [
+    {
+      "route": "Guided",
+      "title": "Foldout tour",
+      "omit": "C4"
+    },
+    {
+      "route": "Detail",
+      "title": "Panel details",
+      "omit": "C1"
+    }
+  ],
+  "steps": [
+    {
+      "route": "Guided",
+      "canvas": "C1",
+      "revisit": false
+    },
+    {
+      "route": "Guided",
+      "canvas": "C2",
+      "revisit": false
+    },
+    {
+      "route": "Guided",
+      "canvas": "C3",
+      "revisit": false
+    },
+    {
+      "route": "Guided",
+      "canvas": "C2",
+      "revisit": true
+    },
+    {
+      "route": "Detail",
+      "canvas": "C3",
+      "revisit": false
+    },
+    {
+      "route": "Detail",
+      "canvas": "C3",
+      "revisit": false
+    },
+    {
+      "route": "Detail",
+      "canvas": "C5",
+      "revisit": false
+    }
+  ]
+}

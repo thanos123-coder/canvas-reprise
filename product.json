@@ -1,0 +1,34 @@
+{
+  "name": "Canvas Reprise",
+  "slug": "canvas-reprise",
+  "job": "Compare an archival object’s physical leaf order with proposed IIIF reading sequences and assemble reviewable ranges for each route.",
+  "category": "Creative production",
+  "color": "#874129",
+  "tint": "#fbe9da",
+  "story": "As a digital collections editor, you are arranging a foldout book. Its physical order is cover, left, right, back. A guided route deliberately returns to the left panel after the right. Identify that revisit separately from a missing back cover or an accidental repeat.",
+  "tables": {
+    "canvases": "List the physical order using unique canvas identifiers from the source manifest and a human-readable label. The canvas field cannot contain a pipe or leading or trailing whitespace.",
+    "routes": "Each unique route has a title and an optional pipe-separated omit list of canvas identifiers intentionally left out.",
+    "steps": "In reading order enter route, canvas and a boolean revisit for each intentional return. Unknown canvas references remain visible for diagnosis."
+  },
+  "method": "For each route, number the steps and compare their references with the physical inventory. Distinguish declared revisits from unexpected repeats, first visits incorrectly marked as repeats, backward moves, unknown identifiers and skipped leaves. Check intentional omissions against actual use. Limit route and canvas combinations to 100,000.",
+  "handoff": "Review ranges as ordered rows for a proposed reading sequence. The audit table tells a cataloger which route and step to compare against the object. Add an intentional omission and verify that other routes remain unchanged.",
+  "limits": "The rows support manifest editing. They do not establish that a viewer will display a route correctly or that a canvas image depicts the right leaf.",
+  "checks": "A deliberately marked second visit is preserved. An unmarked repeat is flagged. An unknown canvas never satisfies a missing leaf.",
+  "pilot": "Walk one route with a curator using the physical book. Measure missing leaves and unintended navigation steps.",
+  "review": {
+    "change": "Each eligible Range shows its serialized size, the reduction needed to fit and the remaining preview allowance.",
+    "guide": "Use serializedChars and excessChars in rangeDrafts to plan a split. remainingChars tracks the shared allowance after each retained route.",
+    "test": "Titles with quotes, line breaks and emoji match the actual JSON string length. A 5,000-step withheld route consumes no preview allowance.",
+    "limit": "Counts use UTF-16 code units. A syntactically valid URL may still be unreachable or identify a different resource."
+  },
+  "upgrade": {
+    "table": "rangeDrafts",
+    "title": "Review a sequence Range draft",
+    "guide": "Inspect position and placement before using a draft in the manifest’s top-level structures. Map local labels to web identifiers first. Unknown canvases, empty sequences and identifier collisions withhold the draft.",
+    "example": "Guided retains C1, C2, C3 and C2 as four ordered references. Detail has no draft until its unknown C5 reference is resolved.",
+    "change": "Route drafts now preserve ordered Canvas references in JSON with default-order and identifier warnings.",
+    "limit": "The draft is a fragment for review. The preview limits are 120,000 characters per route and one million overall, and identifier checks cannot establish whether a URL resolves."
+  },
+  "tip": "Filter the audit to rows that need review. A declared return can move backward through the book without indicating a missing page."
+}
